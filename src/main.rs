@@ -13,6 +13,7 @@ fn initialize() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
         .with_inter_threads(4)?
         .commit_from_file(ONNX_FILENAME)?;
 
+    // let tokenizer = Tokenizer::from_pretrained(HF_MODEL, None)?;
     let tokenizer = Tokenizer::from_file(Path::new(env!("CARGO_MANIFEST_DIR")).join(TOKENIZER_FILENAME))?;
 
     let start_time = Instant::now();
